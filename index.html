@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MY LITTLE WORLD</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== RESET ===== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Black Han Sans',sans-serif;
+}
+
+/* ===== BODY ===== */
+body{
+background:
+linear-gradient(45deg,#ffe8f4 25%,transparent 25%),
+linear-gradient(-45deg,#ffe8f4 25%,transparent 25%),
+linear-gradient(45deg,transparent 75%,#ffe8f4 75%),
+linear-gradient(-45deg,transparent 75%,#ffe8f4 75%);
+background-size:40px 40px;
+background-color:#fff8fd;
+padding:30px 0;
+}
+
+/* ===== OUTER FRAME ===== */
+.outerFrame{
+width:80%;
+max-width:1500px;
+margin:auto;
+padding:25px;
+border-radius:50px;
+background:#fff6b8;
+border:10px dashed #ffd84d;
+}
+
+/* ===== HEADER ===== */
+.header{
+height:270px;
+background:white;
+border:4px solid #ffd1e6;
+overflow:hidden;
+margin-bottom:25px;
+display:flex;
+align-items:stretch;
+position:relative;
+}
+
+.header img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* 배너 텍스트 */
+.bannerText{
+position:absolute;
+left:15px;
+bottom:12px;
+font-family:'Press Start 2P', cursive;
+font-size:26px;
+color:#ff4fa3;
+
+/* 입체 느낌 */
+text-shadow:
+2px 2px 0px #ffffff,
+4px 4px 0px rgba(255, 79, 163, 0.3);
+}
+
+/* ===== MAIN GRID ===== */
+.main{
+display:grid;
+grid-template-columns:240px 1fr 240px;
+gap:25px;
+height:1100px;
+align-items:stretch;
+}
+
+/* ===== LEFT ===== */
+.left{
+display:grid;
+grid-template-rows:1fr 1fr;
+gap:25px;
+}
+
+/* PROFILE BOX */
+.left .box{
+background:#fff;
+background-image:
+radial-gradient(circle at 15% 20%, #ff4fa3 6px, transparent 7px),
+radial-gradient(circle at 60% 25%, #ff9fd0 10px, transparent 11px),
+radial-gradient(circle at 80% 70%, #ff6fb3 5px, transparent 6px),
+radial-gradient(circle at 30% 80%, #ffb6d9 8px, transparent 9px),
+radial-gradient(circle at 70% 50%, #ff3f8e 12px, transparent 13px),
+radial-gradient(circle at 10% 60%, #ff8fcf 4px, transparent 5px);
+
+background-size:90px 90px;
+padding:18px;
+}
+
+/* PROFILE LABEL & SECTION LABELS */
+.profileLabel, .sectionLabel{
+display:inline-block;
+background:white;
+border:3px solid #ff4fa3;
+border-radius:10px;
+padding:6px 16px;
+font-family:'Press Start 2P', cursive;
+font-size:15px;
+color:#ff4fa3;
+margin-bottom:12px;
+position: relative;
+z-index: 10;
+}
+
+.box .sectionLabel {
+margin-top: 12px;
+margin-left: 15px;
+}
+
+/* PROFILE CONTENT */
+.profileContent{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+/* 프로필 이미지 프레임 고정 높이 지정 */
+.profileImgContainer {
+position: relative;
+width: 100%;
+height: 200px; 
+border-radius: 10px;
+overflow: hidden; 
+display: flex;
+align-items: center;
+justify-content: center;
+background: #fff5fa;
+border: 2px solid #ff9fd0;
+}
+
+/* 이미지가 어떤 비율이든 찌그러지거나 밀리지 않고 채워지도록 설정 */
+.profileImgContainer img{
+width: 100%;
+height: 100%;
+object-fit: cover; 
+display: block;
+}
+
+.profileBtn {
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+width: 32px;
+height: 32px;
+border-radius: 50%;
+border: 2px solid #ff1f8b;
+background: linear-gradient(to bottom, #ff6fb3, #ffffff);
+color: #ff1f8b;
+font-weight: bold;
+font-size: 12px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+outline: none;
+user-select: none;
+z-index: 5;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.profileBtn:active {
+background: linear-gradient(to bottom, #ffffff, #ff6fb3);
+}
+
+.profileBtn.prev { left: 4px; }  
+.profileBtn.next { right: 4px; }
+
+/* 프로필 글자 스타일 */
+.profileInfo{
+display:flex;
+flex-direction:column;
+gap:6px;
+margin-top:10px;
+}
+
+.row{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:16px;
+}
+
+.label{
+background: white;
+border: 2px solid #41ffa0;
+border-radius: 6px;
+padding: 6px 8px;
+color:#ff2f8f;
+min-width:100px;
+font-size:16px;
+font-weight:bold;
+text-align: center;
+box-shadow: 0 0 8px rgba(255, 235, 59, 0.8);
+}
+
+.edit{
+flex:1;
+background:white;
+border:2px solid #ff9fd0;
+border-radius:6px;
+padding:6px 8px;
+outline:none;
+font-size:15px;
+color: #c93279; 
+box-shadow: 0 0 8px rgba(255, 235, 59, 0.8);
+}
+
+.big{
+min-height:70px;
+}
+
+/* MUSIC */
+.musicBox{
+padding:10px;
+background: linear-gradient(180deg, #ffffff 0%, #f3fbff 100%);
+display:flex;
+flex-direction:column;
+gap:10px;
+height:100%;
+}
+
+.musicInner{
+background:#cfe9ff;
+border-radius:20px;
+padding:12px;
+display:flex;
+flex-direction:column;
+gap:8px;
+flex:1;
+}
+
+.albumWindow{
+width:100%;
+height:180px;
+overflow:hidden;
+border-radius:12px;
+}
+
+.albumTrack{
+display:flex;
+transition:transform 0.5s ease;
+}
+
+.albumTrack img{
+width:100%;
+height:180px;
+object-fit:cover;
+flex-shrink:0;
+}
+
+.songTitle{
+background: white;
+border: 2px solid #41ffa0;
+border-radius: 6px;
+padding: 8px 6px;
+color:#35c94a;
+font-size:14px;
+font-family:'Press Start 2P', cursive;
+text-align:center;
+margin-top:5px;
+margin-bottom:8px;
+box-shadow: 0 0 8px rgba(255, 235, 59, 0.8);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.progressBar{
+width:100%;
+height:8px;
+background:white;
+border-radius:10px;
+cursor:pointer;
+overflow:hidden;
+margin-bottom:4px;
+}
+
+.progressFill{
+height:100%;
+width:0%;
+background:#ff4fa3;
+}
+
+/* 볼륨 조절 */
+.volumeContainer {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+margin-bottom: 8px;
+}
+
+.volumeIcon {
+font-size: 14px;
+user-select: none;
+}
+
+.volumeSlider {
+-webkit-appearance: none;
+appearance: none;
+width: 100px;
+height: 8px;
+background: white;
+border-radius: 10px;
+outline: none;
+border: 1px solid #ff9fd0;
+overflow: hidden;
+cursor: pointer;
+}
+
+.volumeSlider::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 8px;
+height: 8px;
+background: #41ffa0;
+box-shadow: -100px 0 0 100px #ff4fa3;
+}
+
+.controls{
+display:flex;
+justify-content:center;
+gap:10px;
+}
+
+.controls button{
+width:40px;
+height:40px;
+border-radius:50%;
+border:2px solid #ff4fa3;
+background:white;
+cursor:pointer;
+}
+
+/* ===== TODO 전용 파란색 배경 및 흰색 도트무늬 스타일 ===== */
+.todoBox {
+padding: 0 !important; 
+background-color: #a3daff !important; 
+background-image: radial-gradient(#ffffff 2px, transparent 2px) !important; 
+background-size: 24px 24px !important;
+/* [수정] 박스 자체를 세로 배정하되 좌측 정렬이 원활하게 유지되도록 배치정리 */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+}
+
+.todoItem{
+display:flex;
+align-items:center;
+gap:8px;
+margin-bottom:10px;
+padding: 0 15px; 
+width: 100%; /* 너비 100% 보장 */
+}
+
+/* [크기 유지 고정] 입력 칸이 절대 작아지지 않도록 43px 고정 및 유연한 팽창 유지 */
+.todoInput{
+flex:1;
+height: 43px;
+min-height: 43px; /* 절대 작아지지 않게 방어선 고정 */
+background:white;
+border:2px solid #41ffa0;
+border-radius:8px;
+padding:0 10px;
+font-size:20px;
+outline:none;
+color: #799fc9; 
+overflow: hidden;
+white-space: nowrap;
+display: flex;
+align-items: center;
+}
+
+.todoCheck{
+width:22px;
+height:22px;
+accent-color:#8ee7ff;
+appearance: none;
+-webkit-appearance: none;
+background: white;
+border: 2px solid #41ffa0;
+border-radius: 4px;
+cursor: pointer;
+position: relative;
+flex-shrink: 0; /* 체크박스 크기 축소 차단 */
+}
+
+.todoCheck:checked {
+background: #8ee7ff;
+border-color: #41ffa0;
+}
+
+.todoCheck:checked::after {
+content: '✓';
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+color: white;
+font-size: 14px;
+font-weight: bold;
+}
+
+.todoCheck:checked + .todoInput {
+color: #bbb !important;
+text-decoration: line-through;
+background-color: #f5f5f5;
+}
+
+.cartIcons {
+display: flex;
+justify-content: center;
+gap: 12px;
+font-size: 24px;
+margin-top: 5px;
+}
+
+/* ===== WISHLIST 슬라이더 컴포넌트 ===== */
+.wishContainer {
+display: flex;
+flex-direction: column;
+align-items: center;
+margin-top: 15px;
+width: 100%;
+}
+
+.wishSlider {
+display: flex;
+align-items: center;
+justify-content: space-between;
+width: 100%;
+gap: 5px;
+}
+
+.slideBtn {
+width: 34px;
+height: 34px;
+border-radius: 50%;
+border: 2px solid #002266;
+background: linear-gradient(to bottom, #003399, #ffffff);
+color: #001133;
+font-weight: bold;
+font-size: 14px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+outline: none;
+user-select: none;
+}
+
+.slideBtn:active {
+background: linear-gradient(to bottom, #ffffff, #003399);
+}
+
+.wishImgFrame {
+width: 120px;
+height: 160px; 
+border-radius: 10px;
+overflow: hidden;
+background: white;
+border: 2px solid #ff9fd0;
+}
+
+.wishImgFrame img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.wishInfo {
+margin-top: 12px;
+text-align: center;
+width: 100%;
+display: flex;
+flex-direction: column;
+gap: 8px;
+align-items: center;
+}
+
+.wishName {
+font-family: 'Press Start 2P', cursive;
+color: #ff2f8f;
+font-size: 10px;
+line-height: 1.4;
+white-space: normal; 
+word-break: break-word; 
+display: block;
+width: 100%;
+padding: 0 5px;
+min-height: 30px; 
+}
+
+.wishPrice {
+font-family: 'Press Start 2P', cursive;
+color: #ff2f8f;
+font-size: 10px;
+display: block;
+}
+
+.wishLinkBtn {
+display: inline-block;
+background: #4a86e8; 
+color: white;
+border: 2px solid #2a5ecb;
+border-radius: 6px;
+padding: 6px 12px;
+font-size: 11px;
+font-family: 'Press Start 2P', cursive;
+text-decoration: none;
+box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+transition: background 0.2s;
+margin-top: 4px;
+width: 90%;
+text-align: center;
+}
+
+.wishLinkBtn:hover {
+background: #3574de;
+}
+
+.wishLinkBtn:active {
+transform: translate(1px, 1px);
+box-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+}
+
+
+/* ===== 실시간 동적 캘린더 컴포넌트 스타일 ===== */
+.calendarContainer {
+width: 100%;
+height: 420px;
+margin-top: 5px;
+background: #ffffff; 
+border: 2px dashed #ff9fd0;
+border-radius: 12px;
+padding: 15px 10px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+/* 연/월 및 이동 제어 헤더 */
+.calHeader {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 5px;
+width: 100%;
+}
+
+.calTitle {
+font-family: 'Press Start 2P', cursive;
+font-size: 12px;
+color: #ff1f8b;
+font-weight: bold;
+background: #ffe8f4; 
+padding: 4px 8px;
+border-radius: 6px;
+}
+
+.calBtn {
+width: 28px;
+height: 28px;
+border-radius: 6px;
+border: 2px solid #ff4fa3;
+background: white;
+color: #ff4fa3;
+font-weight: bold;
+font-size: 11px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+outline: none;
+user-select: none;
+}
+
+.calBtn:active {
+background: #ffe8f4;
+}
+
+/* 요일 및 날짜 그리드 판넬 */
+.calGrid {
+display: grid;
+grid-template-columns: repeat(7, 1fr);
+row-gap: 12px;
+column-gap: 0px; 
+text-align: center;
+flex: 1;
+width: 100%;
+align-content: start;
+}
+
+/* 요일 라벨 행 */
+.calGrid .dayLabel {
+font-family: 'Press Start 2P', cursive;
+font-size: 9px;
+color: #ff7fba;
+padding-bottom: 6px;
+border-bottom: 2px solid #ff4fa3;
+border-right: 1px solid rgba(255, 79, 163, 0.3); 
+}
+.calGrid .dayLabel:last-child {
+border-right: none; 
+}
+
+/* 주말 색상 지정 */
+.calGrid .dayLabel:first-child, .calGrid .dateCell.sun { color: #ff3b3b; } 
+.calGrid .dayLabel:last-child, .calGrid .dateCell.sat { color: #3b7cff; }  
+
+/* 개별 날짜 칸 구조 */
+.dateCell {
+font-size: 14px;
+font-weight: bold;
+color: #555;
+height: 32px;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+border-right: 1px solid rgba(255, 79, 163, 0.3); 
+}
+
+/* 각 주(Row)의 마지막 칸(토요일)은 우측 세로 분할선 제거 */
+.calGrid .dateCell:nth-child(7n),
+.calGrid div:nth-child(7n) {
+border-right: none;
+}
+
+/* 빈 칸(월 시작 전 공백)에도 동일하게 세로선 유지 */
+.calGrid > div:not(.dayLabel):not(.dateCell) {
+border-right: 1px solid rgba(255, 79, 163, 0.3);
+height: 32px;
+}
+
+/* 오늘 날짜 전용 서클 하이라이트 인디케이터 스타일 */
+.dateCell.todayMark {
+background: #ff4fa3;
+color: white !important;
+border-radius: 50%;
+box-shadow: 0 2px 6px rgba(255, 79, 163, 0.4);
+font-size: 15px;
+text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+border-right: none; 
+}
+
+/* ===== FOOTPRINT 박스 스타일 ===== */
+.footprintBox {
+padding: 0 !important; 
+position: relative;
+overflow: hidden;
+background: #ffffff !important;
+background-image: radial-gradient(#fff066 1.5px, transparent 1.5px) !important;
+background-size: 18px 18px !important;
+cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' style='font-size:24px'><text y='24'>🐾</text></svg>") 16 16, auto;
+/* [수정] 왼쪽 정렬 가깝게 배치가 잘 흐르도록 flex 정렬 보정 */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+}
+
+.printStamp {
+position: absolute;
+font-size: 55px; 
+pointer-events: none;
+transform: translate(-50%, -50%);
+animation: stampAppear 0.15s ease-out forwards;
+user-select: none;
+filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.15));
+}
+
+@keyframes stampAppear {
+0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+100% { transform: translate(-50%, -50%) scale(1); opacity: 0.95; }
+}
+
+/* ===== 웰컴칸 기본 배치 및 배경 이미지 설정 ===== */
+.welcomeBox {
+position: relative;
+overflow: hidden;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.welcomeBox .bgImg {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+min-width: 100%;
+min-height: 100%;
+z-index: 1; 
+}
+
+/* 고정 문구: 어서오세요! */
+.pixelBubble {
+position: absolute;
+z-index: 20; 
+display: inline-block;
+width: 280px;         
+padding: 8px 5px;    
+text-align: center;
+font-size: 24px;
+color: #ff4fa3;
+background: white;
+border: 3px solid #ff4fa3; 
+
+box-shadow: 
+0 3px 0 -3px #fff, 0 -3px 0 -3px #fff, 3px 0 0 -3px #fff, -3px 0 0 -3px #fff,
+0 6px 0 -3px #ff4fa3, 0 -6px 0 -3px #ff4fa3, 6px 0 0 -3px #ff4fa3, -6px 0 0 -3px #ff4fa3;
+
+font-weight: bold;
+letter-spacing: -1px;
+
+text-shadow: 
+2px 0px 0px rgba(255,255,255,1), 
+-2px 0px 0px rgba(255,255,255,1), 
+0px 2px 0px rgba(255,255,255,1), 
+0px -2px 0px rgba(255,255,255,1);
+
+animation: pixelFloat 2.5s ease-in-out infinite;
+}
+
+.pixelBubble::after {
+content: "";
+position: absolute;
+bottom: -12px;
+left: 50%;
+transform: translateX(-50%);
+width: 12px;
+height: 6px;
+background: white;
+border: 3px solid #ff4fa3;
+border-top: none;
+box-shadow: 0 3px 0 0 #ff4fa3;
+}
+
+/* 웰컴칸 내장형 채팅창 컴포넌트 */
+.welcomeChatContainer {
+position: absolute;
+bottom: 12px;
+left: 50%;
+transform: translateX(-50%);
+width: 90%;
+z-index: 25; 
+background: rgba(255, 255, 255, 0.9);
+border: 3px solid #ff1f8b;
+padding: 6px 12px;
+border-radius: 8px;
+display: flex;
+align-items: center;
+gap: 10px;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.welcomeChatContainer .chatTitle {
+font-size: 11px;
+color: #ff4fa3;
+font-weight: bold;
+font-family: 'Press Start 2P', cursive;
+white-space: nowrap;
+}
+
+.welcomeChatContainer .roomInput {
+flex: 1;
+height: 32px;
+border: 2px solid #ff9fd0;
+border-radius: 6px;
+padding: 0 10px;
+font-size: 14px;
+color: #c93279;
+outline: none;
+background: #fffbfe;
+}
+
+/* 랜덤 말풍선 스타일 */
+.chatBubble {
+position: absolute;
+z-index: 5; 
+padding: 6px 12px;
+font-size: 15px;
+color: #ff3385;
+background: white;
+border: 2px solid #ff4fa3;
+box-shadow: 2px 2px 0px #ff4fa3;
+font-weight: bold;
+border-radius: 4px;
+animation: chatFloat 3s ease-in-out infinite alternate, fadeOutEffect 4s forwards;
+pointer-events: none;
+white-space: nowrap;
+}
+
+/* 애니메이션 키프레임 */
+@keyframes pixelFloat {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-12px); }
+}
+
+@keyframes chatFloat {
+0% { margin-top: 0px; }
+100% { margin-top: -6px; }
+}
+
+@keyframes fadeOutEffect {
+0% { opacity: 1; transform: scale(1); }
+80% { opacity: 1; transform: scale(1); }
+100% { opacity: 0; transform: scale(0.8); }
+}
+
+/* CENTER 구조 */
+.center{
+display:grid;
+grid-template-rows:2.7fr 1fr; 
+gap:25px;
+height:100%;
+}
+
+.center .box{
+background:#ff4fa3;
+color:white;
+padding:20px;
+}
+
+/* RIGHT 구조 */
+.right{
+display:grid;
+grid-template-rows:1.3fr 1fr;
+gap:25px;
+}
+
+.box{
+border:3px solid #ff1f8b;
+padding:20px;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+.right .box:first-child{
+background:#fff;
+background-image:radial-gradient(#ff9fd0 1.5px, transparent 1.5px);
+background-size:18px 18px;
+}
+
+.right .box:last-child{
+background:linear-gradient(to bottom,#dff3ff,#ffffff);
+}
+
+/* [기존 중앙 유지] 우측 캘린더와 위시리스트용 타이틀 정렬 */
+.right .box .sectionLabel {
+margin-left: 0 !important;
+margin-right: 0 !important;
+align-self: center;
+}
+
+/* [수정] TODO 및 FOOTPRINT의 제목창만 왼쪽에 가깝게 강제 밀착 정렬 */
+.todoBox .sectionLabel,
+.footprintBox .sectionLabel {
+margin-left: 15px !important;
+margin-right: auto !important;
+align-self: flex-start !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="outerFrame">
+
+<div class="container">
+
+<div class="header">
+<img src="banner.jpg">
+
+<div class="bannerText">welcome.nkm.home</div>
+
+</div>
+
+<div class="main">
+
+<div class="left">
+
+<div class="box">
+
+<div class="profileLabel">PROFILE</div>
+
+<div class="profileContent">
+
+<div class="profileImgContainer">
+<button class="profileBtn prev" onclick="prevProfile()">◀</button>
+<img id="profileImg" src="profile1.jpg" alt="프로필 사진">
+<button class="profileBtn next" onclick="nextProfile()">▶</button>
+</div>
+
+<div class="profileInfo">
+
+<div class="row">
+<span class="label">이름:</span>
+<div class="edit" contenteditable="true">여기에 입력</div>
+</div>
+
+<div class="row">
+<span class="label">성별:</span>
+<div class="edit" contenteditable="true">여기에 입력</div>
+</div>
+
+<div class="row">
+<span class="label">나이:</span>
+<div class="edit" contenteditable="true">여기에 입력</div>
+</div>
+
+<div class="row">
+<span class="label">좋아하는 것:</span>
+<div class="edit" contenteditable="true">여기에 입력</div>
+</div>
+
+<div class="row">
+<span class="label">오늘의 한마디:</span>
+<div class="edit big" contenteditable="true">오늘의 한마디</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="box musicBox">
+
+<div class="musicInner">
+
+<div class="albumWindow">
+<div class="albumTrack" id="track">
+<img src="album1.jpg">
+<img src="album2.jpg">
+<img src="album3.jpg">
+</div>
+</div>
+
+<div class="songTitle" id="title">Song 1</div>
+
+<div class="progressBar" onclick="seek(event)">
+<div class="progressFill" id="bar"></div>
+</div>
+
+<div class="volumeContainer">
+<span class="volumeIcon">🔊</span>
+<input type="range" class="volumeSlider" id="volumeControl" min="0" max="1" step="0.05" value="0.5" oninput="setVolume(this.value)">
+</div>
+
+<div class="controls">
+<button onclick="prev()">⏮</button>
+<button onclick="toggle()" id="btn">▶</button>
+<button onclick="next()">⏭</button>
+</div>
+
+</div>
+
+<audio id="audio"></audio>
+
+</div>
+
+</div>
+
+<div class="center">
+
+<div class="box welcomeBox" id="welcomeRoom">
+<img src="welcome.jpg" class="bgImg">
+<div class="pixelBubble">어서오세요!</div>
+
+<div class="welcomeChatContainer">
+<div class="chatTitle">TALK:</div>
+<input type="text" class="roomInput" id="chatField" placeholder="아무말이나 연타해보세요!" onkeydown="sendRoomChat(event)">
+</div>
+</div>
+
+<div style="display:flex;gap:20px">
+<div class="box todoBox" style="flex:1">
+<div class="sectionLabel">TODO</div>
+
+<div class="todoItem">
+<input type="checkbox" class="todoCheck">
+<div class="todoInput" contenteditable="true" onkeydown="preventNextLine(event)"></div>
+</div>
+
+<div class="todoItem">
+<input type="checkbox" class="todoCheck">
+<div class="todoInput" contenteditable="true" onkeydown="preventNextLine(event)"></div>
+</div>
+
+<div class="todoItem">
+<input type="checkbox" class="todoCheck">
+<div class="todoInput" contenteditable="true" onkeydown="preventNextLine(event)"></div>
+</div>
+
+<div class="todoItem">
+<input type="checkbox" class="todoCheck">
+<div class="todoInput" contenteditable="true" onkeydown="preventNextLine(event)"></div>
+</div>
+</div>
+
+<div class="box footprintBox" style="flex:1" id="footprintArea">
+<div class="sectionLabel">FOOTPRINT</div>
+</div>
+</div>
+
+</div>
+
+<div class="right">
+<div class="box">
+<div class="sectionLabel">CALENDAR</div>
+<div class="calendarContainer">
+<div class="calHeader">
+<button class="calBtn" onclick="changeMonth(-1)">◀</button>
+<div class="calTitle" id="calendarMonthYear">2026.06</div>
+<button class="calBtn" onclick="changeMonth(1)">▶</button>
+</div>
+<div class="calGrid" id="calendarDaysGrid">
+</div>
+</div>
+</div>
+
+<div class="box">
+<div class="sectionLabel">WISHLIST</div>
+<div class="cartIcons">
+<span>🛒</span><span>🛒</span><span>🛒</span><span>🛒</span>
+</div>
+
+<div class="wishContainer">
+<div class="wishSlider">
+<button class="slideBtn" onclick="prevWish()">◀</button>
+<div class="wishImgFrame">
+<img id="wishImg" src="cloth1.png" alt="옷 사진">
+</div>
+<button class="slideBtn" onclick="nextWish()">▶</button>
+</div>
+<div class="wishInfo">
+<span class="wishName" id="wishName">LOADING...</span>
+<span class="wishPrice" id="wishPrice">0</span>
+<a id="wishLink" class="wishLinkBtn" href="#" target="_blank">BUY NOW</a>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ===== 프로필 이미지 6개 제어 스크립트 ===== */
+const profiles = [
+  "profile1.jpg", 
+  "profile2.jpg", 
+  "profile3.jpg", 
+  "profile4.jpg", 
+  "profile5.jpg", 
+  "profile6.jpg"
+];
+let profileIndex = 0;
+
+function updateProfile() {
+document.getElementById("profileImg").src = profiles[profileIndex];
+}
+
+function nextProfile() {
+profileIndex = (profileIndex + 1) % profiles.length;
+updateProfile();
+}
+
+function prevProfile() {
+profileIndex = (profileIndex - 1 + profiles.length) % profiles.length;
+updateProfile();
+}
+
+
+/* ===== 무한 연타 가능한 다중 말풍선 스택 스크립트 ===== */
+function sendRoomChat(event) {
+  if (event.key === "Enter") {
+    const input = document.getElementById("chatField");
+    const text = input.value.trim();
+    
+    if (text === "") return; 
+    
+    const room = document.getElementById("welcomeRoom");
+    const bubble = document.createElement("div");
+    bubble.classList.add("chatBubble");
+    bubble.innerText = text;
+    
+    const randomX = Math.floor(Math.random() * 55) + 15; 
+    const randomY = Math.floor(Math.random() * 40) + 20; 
+    
+    bubble.style.left = randomX + "%";
+    bubble.style.top = randomY + "%";
+    
+    room.appendChild(bubble);
+    input.value = "";
+    
+    setTimeout(() => {
+      bubble.remove();
+    }, 4000);
+  }
+}
+
+
+/* ===== TODO 입력 시 엔터 누르면 개행(줄바꿈) 대신 작성이 마감되는 가로채기 기능 ===== */
+function preventNextLine(event) {
+  if (event.key === "Enter") {
+    event.preventDefault(); 
+    event.target.blur();    
+  }
+}
+
+
+/* ===== FOOTPRINT 기능 (더 화려한 파스텔&네온 알록달록 색상 스펙트럼 배열 적용) ===== */
+const footprintArea = document.getElementById("footprintArea");
+const rainbowPastels = [
+  "#ff3366", "#ff6633", "#ffcc33", "#33cc66", "#3399ff", 
+  "#9933ff", "#ff33cc", "#00ffcc", "#ff5efc", "#3bf73b"
+];
+
+footprintArea.addEventListener("click", function(e) {
+const rect = footprintArea.getBoundingClientRect();
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+
+if (e.target.classList.contains('sectionLabel')) return;
+
+const stamp = document.createElement("span");
+stamp.classList.add("printStamp");
+stamp.innerText = "🐾";
+stamp.style.left = x + "px";
+stamp.style.top = y + "px";
+
+const randomColor = rainbowPastels[Math.floor(Math.random() * rainbowPastels.length)];
+stamp.style.color = randomColor;
+
+const randomDegree = Math.floor(Math.random() * 40) - 20;
+stamp.style.transform = `translate(-50%, -50%) rotate(${randomDegree}deg)`;
+
+footprintArea.appendChild(stamp);
+});
+
+
+/* ===== 실시간 동적 달력 렌더링 로직 (오늘: 2026년 6월 8일 반영) ===== */
+let currentCalendarDate = new Date(2026, 5, 8); 
+const realTodayDate = new Date(2026, 5, 8);     
+
+function renderCalendar() {
+  const year = currentCalendarDate.getFullYear();
+  const month = currentCalendarDate.getMonth();
+  
+  const formattedMonth = String(month + 1).padStart(2, '0');
+  document.getElementById("calendarMonthYear").innerText = `${year}.${formattedMonth}`;
+  
+  const gridContainer = document.getElementById("calendarDaysGrid");
+  gridContainer.innerHTML = ""; 
+  
+  const dayLabels = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
+  dayLabels.forEach(day => {
+    const labelDiv = document.createElement("div");
+    labelDiv.classList.add("dayLabel");
+    labelDiv.innerText = day;
+    gridContainer.appendChild(labelDiv);
+  });
+  
+  const firstDayIndex = new Date(year, month, 1).getDay();
+  const lastDate = new Date(year, month + 1, 0).getDate();
+  
+  for (let i = 0; i < firstDayIndex; i++) {
+    const emptyDiv = document.createElement("div");
+    gridContainer.appendChild(emptyDiv);
+  }
+  
+  for (let date = 1; date <= lastDate; date++) {
+    const dateCell = document.createElement("div");
+    dateCell.classList.add("dateCell");
+    dateCell.innerText = date;
+    
+    const currentDayOfWeek = (firstDayIndex + date - 1) % 7;
+    if (currentDayOfWeek === 0) dateCell.classList.add("sun");
+    if (currentDayOfWeek === 6) dateCell.classList.add("sat");
+    
+    if (
+      year === realTodayDate.getFullYear() &&
+      month === realTodayDate.getMonth() &&
+      date === realTodayDate.getDate()
+    ) {
+      dateCell.classList.add("todayMark");
+    }
+    
+    gridContainer.appendChild(dateCell);
+  }
+}
+
+function changeMonth(direction) {
+  currentCalendarDate.setMonth(currentCalendarDate.getMonth() + direction);
+  renderCalendar();
+}
+
+
+/* ===== WISHLIST 데이터 ===== */
+const clothes = [
+  { name: "Lovely Boat Neck Waffle Flower Tee", price: "29,000", src: "cloth1.png", link: "https://zigzag.kr/catalog/products/169817969" },
+  { name: "Tia Frill Pintuck Cotton Midi Skirt", price: "69,000", src: "cloth2.png", link: "https://howu.co.kr/product/%ED%8B%B0%EC%95%84-%ED%94%84%EB%A6%B4-%ED%95%80%ED%84%B1-%EC%BD%94%ED%8A%BC-%EB%AF%B8%EB%94%94%EC%8A%A4%EC%BB%A4%ED%8A%B8-3c/3751/category/64/display/2/?icid=PRODUCT_LIST.product_listrecommend" },
+  { name: "Slogan Logo Big Eco Bag Purple", price: "89,000", src: "cloth3.png", link: "https://losersclub.kr/product/%EC%8A%AC%EB%A1%9C%EA%B1%B4-%EB%A1%9C%EA%B3%A0-%EB%B9%85-%EC%97%90%EC%BD%94%EB%B0%B1-%ED%8D%BC%ED%94%8C/228/category/28/display/1/" },
+  { name: "5cm Vintage Leather Derby Shoes", price: "35,800", src: "cloth4.png", link: "https://onlkr.com/product/5cm-%EB%B9%88%ED%8B%B0%EC%A7%80-%EB%A0%88%EB%8D%94-%EB%8D%94%EB%B9%84-%EC%8A%88%EC%A6%88/912/category/67/display/1/" }
+];
+
+let wishIndex = 0;
+
+function updateWish() {
+document.getElementById("wishImg").src = clothes[wishIndex].src;
+document.getElementById("wishName").innerText = clothes[wishIndex].name;
+document.getElementById("wishPrice").innerText = "₩" + clothes[wishIndex].price;
+document.getElementById("wishLink").href = clothes[wishIndex].link;
+}
+
+function nextWish() {
+wishIndex = (wishIndex + 1) % clothes.length;
+updateWish();
+}
+
+function prevWish() {
+wishIndex = (wishIndex - 1 + clothes.length) % clothes.length;
+updateWish();
+}
+
+
+/* 음악 플레이어 기능 */
+const songs=[
+{title:"May",src:"music1.mp3"},
+{title:"39 minutes",src:"music2.mp3"},
+{title:"Nobody",src:"music3.mp3"}
+];
+
+let index=0;
+
+const audio=document.getElementById("audio");
+const track=document.getElementById("track");
+const title=document.getElementById("title");
+const btn=document.getElementById("btn");
+const bar=document.getElementById("bar");
+
+function update(){
+audio.src=songs[index].src;
+title.innerText=songs[index].title;
+track.style.transform=`translateX(-${index*100}%)`;
+}
+
+function toggle(){
+if(audio.paused){
+audio.play();
+btn.innerText="⏸";
+}else{
+audio.pause();
+btn.innerText="▶";
+}
+}
+
+function next(){
+index=(index+1)%songs.length;
+update();
+audio.play();
+btn.innerText="⏸";
+}
+
+function prev(){
+index=(index-1+songs.length)%songs.length;
+update();
+audio.play();
+btn.innerText="⏸";
+}
+
+function setVolume(val) {
+audio.volume = val;
+}
+
+audio.addEventListener("timeupdate",()=>{
+if(audio.duration){
+bar.style.width=(audio.currentTime/audio.duration)*100+"%";
+}
+});
+
+function seek(e){
+let r=e.currentTarget.getBoundingClientRect();
+let x=e.clientX-r.left;
+audio.currentTime=(x/r.width)*audio.duration;
+}
+
+// 최초 초기화 일괄 실행
+update();
+updateWish();
+updateProfile(); 
+renderCalendar(); 
+audio.volume = 0.5;
+
+</script>
+
+</body>
+</html>
